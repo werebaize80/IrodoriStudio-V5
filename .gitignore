@@ -1,0 +1,28 @@
+# Local development and build output
+node_modules/
+dist/
+src-tauri/target/
+IrodoriStudio.exe
+IrodoriStudioV5.exe
+
+# Files downloaded by the first-run setup
+runtime/
+irodori/
+server/
+models/
+data/
+vendor/
+
+# GitHub publication staging folder
+github/
+
+# Temporary download and log files
+*.part
+*.tmp
+*.log
+
+# Personal shortcuts
+*.lnk
+
+# Packaged installers
+*-setup.exe

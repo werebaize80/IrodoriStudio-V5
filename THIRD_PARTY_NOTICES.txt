@@ -1,0 +1,49 @@
+IrodoriStudio V5 Third-Party Notices
+
+IrodoriStudio V5本体はMITライセンスです（licenses/IrodoriStudio-LICENSE.txt）。
+IrodoriStudio V5は下記のソフトウェアとモデルを利用します。これらはアプリに同梱せず、初回セットアップで
+利用者のPCへ各配布元から直接ダウンロードします。各ライセンス本文は配布元で確認してください。
+licenses/ には、開発時に確認したIrodori-TTS / Irodori-TTS-ServerのLICENSE本文のコピーを同梱しています。
+
+■ 取得するもの・ライセンス・取得時の確認方法
+
+- uv 0.12.9（MIT / Apache-2.0）
+  https://github.com/astral-sh/uv
+  確認: サイズとSHA-256を固定（公式の .sha256 と一致することを確認済み）
+
+- Python 3.12（Python Software Foundation License）
+  uv が取得します。取得時の確認は uv が行います。
+
+- Irodori-TTS（MIT） revision 8761685dfca6fa5fd56a4f1db0316f8254a4ee6a
+  https://github.com/Aratako/Irodori-TTS
+- Irodori-TTS-Server（MIT） revision 28e96954b99f00815287d2aefad7e7b4fe9e0687
+  https://github.com/Aratako/Irodori-TTS-Server
+- DACVAE（Apache-2.0） revision 414c20785fc3a28373073ea8ef7a1316eeeaca6e
+  https://github.com/facebookresearch/dacvae
+- SilentCipher（MIT） revision d46d7d0893a583d8968ab3a6626e2289faec9152
+  https://github.com/SesameAILabs/silentcipher
+  確認: コミットのrevisionを固定して取得します。GitHubが自動生成するzipは同じコミットでも
+  圧縮結果が変わることがあるため、zip自体のハッシュは固定していません。
+
+- Python依存パッケージ（PyTorch、Transformers、FastAPIなど。各パッケージの利用条件に従います）
+  確認: アプリに同梱した uv.lock（Irodori-TTS-Serverのロックを、このアプリの構成に合わせて作り直し
+  固定したもの）に記録されたバージョンとハッシュで uv が検証します。どのPCでも同じバージョンが入ります。
+
+- FFmpeg 9.0.2 essentials build（GPL v3。gyan.dev によるWindows向けビルド）
+  https://github.com/GyanD/codexffmpeg/releases/tag/9.0.2
+  https://www.gyan.dev/ffmpeg/builds/
+  確認: サイズとSHA-256を固定（2つの配布元のファイルが同一で、GitHubの記録とも一致することを確認済み）
+
+- 音声モデル（いずれもMIT）
+  - Irodori-TTS-v5-Small  https://huggingface.co/Aratako/Irodori-TTS-v5-Small
+  - Irodori-TTS-v5-Small-Quantized  https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized
+  - Semantic-DACVAE-Japanese-32dim  https://huggingface.co/Aratako/Semantic-DACVAE-Japanese-32dim
+  確認: Hugging Faceが公開するSHA-256でファイルごとに検証します。取得したコミットとファイルの
+  ハッシュは、各モデルフォルダの .irodori-model.json に記録します。
+  設定画面から追加したモデルは、そのモデルの配布ページに記載された利用条件に従います。
+
+■ 準備済みのフォルダを再配布する場合
+
+初回セットアップ後のフォルダ（runtime/ など）をそのまま配布すると、上記のソフトウェアを再配布する
+ことになります。特にFFmpeg（GPL v3）を含める場合は、ライセンス本文の同梱と、対応するソースコードの
+入手方法の明示が必要です。アプリ本体（IrodoriStudioV5.exe）だけを配布する場合はこの対応は不要です。
